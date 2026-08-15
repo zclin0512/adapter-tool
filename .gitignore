@@ -1,0 +1,17 @@
+.env
+*.env.local
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.db
+*.log
+agy-generated/
+codex-input-*/
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.idea/
+.vscode/
