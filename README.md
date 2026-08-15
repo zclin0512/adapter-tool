@@ -99,19 +99,6 @@ Adapter 会将 Codex thread ID 保存到 `CODEX_SESSION_DB`，以便后续消息
 - 当前 `/files` 路径会静态暴露 `CODEX_PROJECT_ROOT` 指向的整个目录。不要将服务暴露到不可信网络，也不要把包含 `.env`、凭据或其他敏感文件的目录作为项目根目录；对外部署前应改为只暴露生成图片目录。
 - 当 `ADAPTER_API_KEY` 未设置或为空时，接口不会鉴权。启动服务前必须在 `.env` 中配置长随机 API Key，并仅在可信网络中使用。
 
-## 发布到 GitHub 前的检查
-
-发布前运行：
-
-```bash
-rg -n --hidden -g '!.git' -g '!*.log' -g '!*.sqlite3' \
-  'AKIA|BEGIN .*PRIVATE KEY|Bearer |API_KEY=|TOKEN=|secret|password' .
-git add app.py adapters.py requirements.txt README.md README.en.md SECURITY.md .env.example .gitignore start.sh
-git diff --cached
-```
-
-不要提交 `.env`、凭据文件、Codex 认证文件、Wind key、日志、会话数据库或私有部署 URL。将仓库设为公开前，请选择并添加合适的开源许可证。
-
 ## 限制
 
 - Adapter 是轻量级进程网关，不是完整的 MCP 主机。
