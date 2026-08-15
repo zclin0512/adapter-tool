@@ -98,19 +98,6 @@ This project launches local Codex/AGY command-line processes through an HTTP API
 - The current `/files` path statically exposes the entire directory configured by `CODEX_PROJECT_ROOT`. Do not expose the service to untrusted networks, and do not use a project root containing `.env`, credentials, or other sensitive files; before external deployment, change this to expose only the generated-image directory.
 - If `ADAPTER_API_KEY` is unset or empty, the API is unauthenticated. Configure a long random API key in `.env` before starting the service, and use the service only on a trusted network.
 
-## Publishing to GitHub
-
-Before publishing, run:
-
-```bash
-rg -n --hidden -g '!.git' -g '!*.log' -g '!*.sqlite3' \
-  'AKIA|BEGIN .*PRIVATE KEY|Bearer |API_KEY=|TOKEN=|secret|password' .
-git add app.py adapters.py requirements.txt README.md README.en.md SECURITY.md .env.example .gitignore start.sh
-git diff --cached
-```
-
-Do not commit `.env`, credentials, Codex auth files, Wind keys, logs, session databases, or private deployment URLs. Choose and add a license before making the repository public.
-
 ## Limitations
 
 - The Adapter is a thin process gateway, not a full MCP host.
